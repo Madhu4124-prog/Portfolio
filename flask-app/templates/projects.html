@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Projects - {{ data.name }}{% endblock %}
+
+{% block content %}
+<section class="section-shell">
+    <h2 class="section-heading">Projects</h2>
+    <p class="section-subheading">A collection of my work, each focused on strong UI, clean architecture, and practical problem solving.</p>
+
+    <div class="filter-bar">
+        <div class="filter-search">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+            <input type="text" id="projectSearch" placeholder="Search projects...">
+        </div>
+    </div>
+
+    <div class="filter-tags" id="filterTags">
+        <button class="filter-tag active" data-filter="All">All</button>
+        {% for tech in all_tech %}
+        <button class="filter-tag" data-filter="{{ tech }}">{{ tech }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+        {% for project in projects %}
+        <article class="project-card" data-tech="{{ project.tech_stack }}" data-title="{{ project.title.lower() }}">
+            {% if project.image_url %}
+            <div class="project-card-image">
+                <img src="{{ project.image_url }}" alt="{{ project.title }}" loading="lazy">
+                <div class="project-card-image-overlay"></div>
+            </div>
+            {% endif %}
+            <div class="project-card-content">
+                <p class="project-card-date">{{ project.created_at.strftime('%b %Y') if project.created_at else '2025' }}</p>
+                <h3 class="project-card-title">{{ project.title }}</h3>
+                <p class="project-card-description">{{ project.description[:150] }}...</p>
+                {% if project.tech_stack %}
+                <div class="project-card-tech">
+                    {% for tech in project.tech_stack.split(',')[:4] %}
+                    <span class="skill-badge skill-badge-sm">{{ tech.strip() }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="project-card-links">
+                    <a href="{{ url_for('project_detail', project_id=project.id) }}" class="project-card-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        View Details
+                    </a>
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.067-1.489.542-.487 1.237-.677 1.888-.706.15-.004.3.004.45.004 1.137 0 2.177.451 2.177.451s.033-.23.033-.458c0-.779-.56-1.501-1.38-2.001C12.466 4.333 12.028 3.848 12.028 3.848s.077-.258.077-.516c0-.893-.36-1.754-.945-2.547 0 0-.287-.416.217-.486C11.846 3.516 13.12 4.422 13.796 5.084c.337.21.72.356 1.13.426.028-.197.055-.395.055-.594 0-1.547-.56-2.823-1.396-3.896 0 0-.248-.424.272-.436.813-.047 1.899.076 2.51.193.362.067.756.112 1.168.112.412 0 .806-.045 1.168-.112.611-.117 1.697-.24 2.51-.193.52.012.272.436.272.436-.836 1.073-1.396 2.349-1.396 3.896 0 .199.027.397.055.594.41-.07.793-.216 1.13-.426.676-.662 1.95-1.568 2.642-2.042.55-.012.248.436.248.436-.585.793-.945 1.654-.945 2.547 0 2.507 1.824 4.558 4.084 4.822.462.055.733.328.733.647v2.894c0 .316.194.687.793.577C20.562 21.8 24 17.302 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const projects = document.querySelectorAll('.project-card');
+    const searchInput = document.getElementById('projectSearch');
+    const filterTags = document.querySelectorAll('.filter-tag');
+    let activeFilter = 'All';
+
+    searchInput.addEventListener('input', filterProjects);
+    filterTags.forEach(tag => {
+        tag.addEventListener('click', () => {
+            filterTags.forEach(t => t.classList.remove('active'));
+            tag.classList.add('active');
+            activeFilter = tag.dataset.filter;
+            filterProjects();
+        });
+    });
+
+    function filterProjects() {
+        const query = searchInput.value.toLowerCase();
+        projects.forEach(card => {
+            const title = card.dataset.title;
+            const tech = card.dataset.tech.toLowerCase();
+            const matchesSearch = title.includes(query) || tech.includes(query);
+            const matchesFilter = activeFilter === 'All' || tech.includes(activeFilter.toLowerCase());
+            card.style.display = (matchesSearch && matchesFilter) ? '' : 'none';
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero section-shell">
+    <div class="hero-grid">
+        <div class="hero-content">
+            <p class="hero-greeting animate-fade-in-down">Hello, I am {{ data.first_name }}</p>
+            
+            <h1 class="hero-name text-gradient-hero animate-fade-in-up delay-100">{{ data.name }}</h1>
+            
+            <h2 class="hero-title animate-fade-in-up delay-200">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+            </h2>
+            
+            <p class="hero-description animate-fade-in-up delay-300">{{ data.summary }}</p>
+            
+            <div class="hero-buttons animate-fade-in-up delay-400">
+                <a href="{{ url_for('projects') }}" class="btn-primary"><span>View My Projects</span></a>
+                <a href="{{ url_for('contact') }}" class="btn-secondary"><span>Get In Touch</span></a>
+            </div>
+            
+            <div class="hero-contact animate-fade-in-up delay-500">
+                <span class="hero-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                    {{ data.email }}
+                </span>
+                <span class="hero-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                    {{ data.location }}
+                </span>
+            </div>
+        </div>
+
+        <div class="hero-visual animate-scale-in delay-300">
+            <div class="hero-avatar-wrapper">
+                <div class="hero-avatar-ring"></div>
+                <div class="hero-avatar">
+                    <img src="{{ data.profile_image }}" alt="{{ data.name }}" class="hero-avatar-img" loading="lazy">
+                </div>
+                <div class="hero-floating-badge hero-floating-badge--1"><span class="text-primary-light">AI &amp; ML</span> Student</div>
+                <div class="hero-floating-badge hero-floating-badge--2">CGPA: <span class="text-accent-light">{{ data.education.cgpa }}</span></div>
+                <div class="hero-floating-badge hero-floating-badge--3">{{ data.availability.split(',')[0] }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell pt-0">
+    <div class="stats-grid">
+        {% for stat in data.hero_stats %}
+        <div class="stat-card animate-fade-in-up delay-{{ loop.index * 100 }}">
+            <p class="stat-value">{{ stat.value }}</p>
+            <p class="stat-label">{{ stat.label }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-shell">
+    <h2 class="section-heading">Core Technologies</h2>
+    <p class="section-subheading">A practical stack focused on performance, maintainability, and product-quality user experiences.</p>
+    <div class="skills-container">
+        {% for skill in data.skills %}
+        <div class="animate-fade-in-up" style="animation-delay: {{ loop.index * 50 }}ms">
+            <span class="skill-badge">{{ skill }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-shell">
+    <h2 class="section-heading">Why Work With Me</h2>
+    <p class="section-subheading">Driven by curiosity and committed to continuous learning, I bring enthusiasm and dedication to every project.</p>
+    <div class="grid-3">
+        <article class="card card-glow animate-fade-in-up delay-100">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+            </div>
+            <h4 class="card-title">Practical Experience</h4>
+            <p class="card-text">Built practical student-level full-stack projects focused on real use cases.</p>
+        </article>
+        <article class="card card-glow animate-fade-in-up delay-200">
+            <div class="card-icon card-icon-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" /></svg>
+            </div>
+            <h4 class="card-title">Full-Stack Skills</h4>
+            <p class="card-text">Implemented role-based access, backend APIs, and database-driven workflows.</p>
+        </article>
+        <article class="card card-glow animate-fade-in-up delay-300">
+            <div class="card-icon card-icon-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+            </div>
+            <h4 class="card-title">Growth Mindset</h4>
+            <p class="card-text">Actively strengthening DSA, development practices, and software fundamentals.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="section-header">
+        <div>
+            <h2 class="section-heading">Featured Projects</h2>
+            <p class="section-subheading">Selected work from my GitHub that reflects my current learning and implementation skills.</p>
+        </div>
+        <a href="{{ url_for('projects') }}" class="btn-ghost hidden-mobile">
+            View All Projects
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M3 12h18" /></svg>
+        </a>
+    </div>
+    
+    <div class="projects-grid">
+        {% for project in featured_projects %}
+        <article class="project-card animate-fade-in-up delay-{{ loop.index * 100 }}">
+            {% if project.image_url %}
+            <div class="project-card-image">
+                <img src="{{ project.image_url }}" alt="{{ project.title }}" loading="lazy">
+                <div class="project-card-image-overlay"></div>
+            </div>
+            {% endif %}
+            <div class="project-card-content">
+                <p class="project-card-date">{{ project.created_at.strftime('%Y') if project.created_at else '2025' }}</p>
+                <h3 class="project-card-title">{{ project.title }}</h3>
+                <p class="project-card-description">{{ project.description[:120] }}...</p>
+                {% if project.tech_stack %}
+                <div class="project-card-tech">
+                    {% for tech in project.tech_stack.split(',')[:3] %}
+                    <span class="skill-badge skill-badge-sm">{{ tech.strip() }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="project-card-links">
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.067-1.489.542-.487 1.237-.677 1.888-.706.15-.004.3.004.45.004 1.137 0 2.177.451 2.177.451s.033-.23.033-.458c0-.779-.56-1.501-1.38-2.001C12.466 4.333 12.028 3.848 12.028 3.848s.077-.258.077-.516c0-.893-.36-1.754-.945-2.547 0 0-.287-.416.217-.486C11.846 3.516 13.12 4.422 13.796 5.084c.337.21.72.356 1.13.426.028-.197.055-.395.055-.594 0-1.547-.56-2.823-1.396-3.896 0 0-.248-.424.272-.436.813-.047 1.899.076 2.51.193.362.067.756.112 1.168.112.412 0 .806-.045 1.168-.112.611-.117 1.697-.24 2.51-.193.52.012.272.436.272.436-.836 1.073-1.396 2.349-1.396 3.896 0 .199.027.397.055.594.41-.07.793-.216 1.13-.426.676-.662 1.95-1.568 2.642-2.042.55-.012.248.436.248.436-.585.793-.945 1.654-.945 2.547 0 2.507 1.824 4.558 4.084 4.822.462.055.733.328.733.647v2.894c0 .316.194.687.793.577C20.562 21.8 24 17.302 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                        View Repository
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="card card-glow text-center cta-card">
+        <h3 class="cta-title">Let's Build Something Together</h3>
+        <p class="cta-text">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+        <a href="{{ url_for('contact') }}" class="btn-primary"><span>Start a Conversation</span></a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const typingTexts = {{ data.typing_texts | tojson }};
+</script>
+{% endblock %}

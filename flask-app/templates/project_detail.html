@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} - {{ data.name }}{% endblock %}
+
+{% block content %}
+<section class="section-shell">
+    <div class="project-detail">
+        <div class="project-detail-header">
+            <a href="{{ url_for('projects') }}" class="project-detail-back">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5" /></svg>
+                Back to Projects
+            </a>
+
+            {% if project.created_at %}
+            <p class="badge badge-primary mb-4">{{ project.created_at.strftime('%B %Y') }}</p>
+            {% endif %}
+
+            <h1 class="project-detail-title text-gradient-hero">{{ project.title }}</h1>
+
+            {% if project.tech_stack %}
+            <p class="text-sm text-slate-400">{{ project.tech_stack }}</p>
+            {% endif %}
+        </div>
+
+        {% if project.image_url %}
+        <div class="project-detail-image">
+            <img src="{{ project.image_url }}" alt="{{ project.title }}">
+        </div>
+        {% endif %}
+
+        {% if project.description %}
+        <p class="project-detail-description">{{ project.description }}</p>
+        {% endif %}
+
+        {% if project.tech_stack %}
+        <div class="project-detail-tech">
+            <h3>Technologies Used</h3>
+            <div class="skills-container">
+                {% for tech in project.tech_stack.split(',') %}
+                <span class="skill-badge">{{ tech.strip() }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="project-detail-links">
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.067-1.489.542-.487 1.237-.677 1.888-.706.15-.004.3.004.45.004 1.137 0 2.177.451 2.177.451s.033-.23.033-.458c0-.779-.56-1.501-1.38-2.001C12.466 4.333 12.028 3.848 12.028 3.848s.077-.258.077-.516c0-.893-.36-1.754-.945-2.547 0 0-.287-.416.217-.486C11.846 3.516 13.12 4.422 13.796 5.084c.337.21.72.356 1.13.426.028-.197.055-.395.055-.594 0-1.547-.56-2.823-1.396-3.896 0 0-.248-.424.272-.436.813-.047 1.899.076 2.51.193.362.067.756.112 1.168.112.412 0 .806-.045 1.168-.112.611-.117 1.697-.24 2.51-.193.52.012.272.436.272.436-.836 1.073-1.396 2.349-1.396 3.896 0 .199.027.397.055.594.41-.07.793-.216 1.13-.426.676-.662 1.95-1.568 2.642-2.042.55-.012.248.436.248.436-.585.793-.945 1.654-.945 2.547 0 2.507 1.824 4.558 4.084 4.822.462.055.733.328.733.647v2.894c0 .316.194.687.793.577C20.562 21.8 24 17.302 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                <span>View on GitHub</span>
+            </a>
+            {% endif %}
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+                <span>Live Demo</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

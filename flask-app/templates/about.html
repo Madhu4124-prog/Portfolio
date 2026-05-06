@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}About - {{ data.name }}{% endblock %}
+
+{% block content %}
+<section class="section-shell">
+    <h2 class="section-heading">About Me</h2>
+    <p class="section-subheading">Get to know more about my background, skills, and journey so far.</p>
+
+    <div class="about-hero">
+        <div class="about-image-container">
+            <div class="about-image-wrapper">
+                <img src="{{ data.profile_image }}" alt="{{ data.name }}" class="about-image" loading="lazy">
+            </div>
+            <div class="about-image-decoration"></div>
+        </div>
+
+        <div class="about-text">
+            <h2 class="text-gradient-animated">{{ data.name }}</h2>
+            <p>{{ data.summary }}</p>
+
+            <div class="about-details">
+                <div class="about-detail-item">
+                    <span class="about-detail-label">Email</span>
+                    <span class="about-detail-value">{{ data.email }}</span>
+                </div>
+                <div class="about-detail-item">
+                    <span class="about-detail-label">Phone</span>
+                    <span class="about-detail-value">{{ data.phone }}</span>
+                </div>
+                <div class="about-detail-item">
+                    <span class="about-detail-label">Location</span>
+                    <span class="about-detail-value">{{ data.location }}</span>
+                </div>
+                <div class="about-detail-item">
+                    <span class="about-detail-label">Degree</span>
+                    <span class="about-detail-value">B.Tech CSE (AI &amp; ML)</span>
+                </div>
+            </div>
+
+            <div class="social-links mt-6">
+                {% for social in data.socials %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="{{ social.label }}">
+                    {% if social.label == 'GitHub' %}
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.067-1.489.542-.487 1.237-.677 1.888-.706.15-.004.3.004.45.004 1.137 0 2.177.451 2.177.451s.033-.23.033-.458c0-.779-.56-1.501-1.38-2.001C12.466 4.333 12.028 3.848 12.028 3.848s.077-.258.077-.516c0-.893-.36-1.754-.945-2.547 0 0-.287-.416.217-.486C11.846 3.516 13.12 4.422 13.796 5.084c.337.21.72.356 1.13.426.028-.197.055-.395.055-.594 0-1.547-.56-2.823-1.396-3.896 0 0-.248-.424.272-.436.813-.047 1.899.076 2.51.193.362.067.756.112 1.168.112.412 0 .806-.045 1.168-.112.611-.117 1.697-.24 2.51-.193.52.012.272.436.272.436-.836 1.073-1.396 2.349-1.396 3.896 0 .199.027.397.055.594.41-.07.793-.216 1.13-.426.676-.662 1.95-1.568 2.642-2.042.55-.012.248.436.248.436-.585.793-.945 1.654-.945 2.547 0 2.507 1.824 4.558 4.084 4.822.462.055.733.328.733.647v2.894c0 .316.194.687.793.577C20.562 21.8 24 17.302 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    {% elif social.label == 'LinkedIn' %}
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="grid-2">
+        <div>
+            <h3 class="section-heading mb-8">Education</h3>
+            <div class="card card-glow">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="timeline-date">{{ data.education.year_range }}</p>
+                        <h4 class="timeline-title">{{ data.education.degree }}</h4>
+                        <p class="timeline-subtitle">{{ data.education.institution }}</p>
+                        <p class="timeline-description">Current CGPA: {{ data.education.cgpa }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-heading mt-12 mb-8">My Journey</h3>
+            <div class="card card-glow">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="timeline-date">2024</p>
+                        <h4 class="timeline-title">Foundation Building</h4>
+                        <p class="timeline-subtitle">Aurora Deemed to be University</p>
+                        <p class="timeline-description">Started B.Tech in Computer Science with AI &amp; ML specialization. Learning core programming, web basics, and software engineering fundamentals.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="timeline-date">2025</p>
+                        <h4 class="timeline-title">Hands-on Development</h4>
+                        <p class="timeline-subtitle">Projects &amp; Certifications</p>
+                        <p class="timeline-description">Building and deploying small full-stack projects to gain practical experience. Completed certifications in Java and Python programming.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="timeline-date">2025 - Present</p>
+                        <h4 class="timeline-title">Growth Path</h4>
+                        <p class="timeline-subtitle">Continuous Learning</p>
+                        <p class="timeline-description">Improving DSA, backend design, and real-world problem-solving skills. Seeking internships and opportunities to work on real-world projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="section-heading mb-8">Technical Skills</h3>
+            <div class="card card-glow mb-8">
+                <div class="skill-bars">
+                    {% for skill in data.skill_levels %}
+                    <div class="skill-bar">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">{{ skill.name }}</span>
+                            <span class="skill-bar-percent">{{ skill.level }}%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-level="{{ skill.level }}"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <h3 class="section-heading mb-6">All Technologies</h3>
+            <div class="card card-glow">
+                <div class="skills-container">
+                    {% for skill in data.skills %}
+                    <span class="skill-badge">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell">
+    <h3 class="section-heading">Certifications</h3>
+    <p class="section-subheading">Professional certifications that validate my technical knowledge.</p>
+    <div class="certifications-list">
+        {% for cert in certifications %}
+        <div class="certification-card animate-fade-in-up" style="animation-delay: {{ loop.index * 100 }}ms">
+            <div class="certification-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <div class="certification-info">
+                <h4>{{ cert.name }}</h4>
+                <p>{{ cert.issuer }} &middot; {{ cert.year }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-shell">
+    <h3 class="section-heading">Project Experience</h3>
+    <p class="section-subheading">A deeper look into the projects I have built and the technologies I used.</p>
+    <div class="space-y-6">
+        {% for project in projects %}
+        <article class="card card-glow animate-fade-in-up" style="animation-delay: {{ loop.index * 100 }}ms">
+            <div class="project-detail-header">
+                <div>
+                    <h4 class="project-detail-title-sm">{{ project.title }}</h4>
+                    <p class="project-card-date">{{ project.created_at.strftime('%Y') if project.created_at else '2025' }}</p>
+                </div>
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost text-primary-light">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.067-1.489.542-.487 1.237-.677 1.888-.706.15-.004.3.004.45.004 1.137 0 2.177.451 2.177.451s.033-.23.033-.458c0-.779-.56-1.501-1.38-2.001C12.466 4.333 12.028 3.848 12.028 3.848s.077-.258.077-.516c0-.893-.36-1.754-.945-2.547 0 0-.287-.416.217-.486C11.846 3.516 13.12 4.422 13.796 5.084c.337.21.72.356 1.13.426.028-.197.055-.395.055-.594 0-1.547-.56-2.823-1.396-3.896 0 0-.248-.424.272-.436.813-.047 1.899.076 2.51.193.362.067.756.112 1.168.112.412 0 .806-.045 1.168-.112.611-.117 1.697-.24 2.51-.193.52.012.272.436.272.436-.836 1.073-1.396 2.349-1.396 3.896 0 .199.027.397.055.594.41-.07.793-.216 1.13-.426.676-.662 1.95-1.568 2.642-2.042.55-.012.248.436.248.436-.585.793-.945 1.654-.945 2.547 0 2.507 1.824 4.558 4.084 4.822.462.055.733.328.733.647v2.894c0 .316.194.687.793.577C20.562 21.8 24 17.302 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    View Code
+                </a>
+                {% endif %}
+            </div>
+            {% if project.tech_stack %}
+            <p class="project-tech-text">{{ project.tech_stack }}</p>
+            {% endif %}
+            <p class="project-description-text">{{ project.description }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-shell">
+    <h3 class="section-heading">Additional Information</h3>
+    <div class="grid-3">
+        <div class="card card-glow text-center">
+            <div class="card-icon mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" /></svg>
+            </div>
+            <h4 class="card-title">Currently Learning</h4>
+            <p class="card-text">Data Structures and Algorithms to strengthen problem-solving skills.</p>
+        </div>
+        <div class="card card-glow text-center">
+            <div class="card-icon card-icon-secondary mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
+            </div>
+            <h4 class="card-title">Interests</h4>
+            <p class="card-text">Web Development and AI/ML concepts, building practical applications.</p>
+        </div>
+        <div class="card card-glow text-center">
+            <div class="card-icon card-icon-accent mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.975-2.58a5.984 5.984 0 00-5.835 2.025l-1.698-1.698a5.984 5.984 0 002.025-5.835l4.8-4.8a6 6 0 017.38 5.84l-4.8 4.8z" /></svg>
+            </div>
+            <h4 class="card-title">Open To</h4>
+            <p class="card-text">Learning new technologies and working on real-world projects.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

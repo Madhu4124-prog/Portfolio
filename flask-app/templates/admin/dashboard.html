@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - {{ data.name }}{% endblock %}
+
+{% block content %}
+<section class="section-shell">
+    <div class="admin-header">
+        <h2 class="section-heading">Admin Dashboard</h2>
+        <a href="{{ url_for('admin_logout') }}" class="btn-ghost text-red-400">Logout</a>
+    </div>
+
+    <div class="admin-stats">
+        <div class="admin-stat-card">
+            <p class="admin-stat-value">{{ projects|length }}</p>
+            <p class="admin-stat-label">Total Projects</p>
+        </div>
+        <div class="admin-stat-card">
+            <p class="admin-stat-value">{{ message_count }}</p>
+            <p class="admin-stat-label">Contact Messages</p>
+        </div>
+    </div>
+
+    <div class="card card-glow mt-8">
+        <h3 class="text-xl font-semibold text-white mb-6">Add New Project</h3>
+        <form method="POST" action="{{ url_for('add_project') }}" class="admin-form">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="title">Project Title</label>
+                    <input id="title" name="title" class="input" placeholder="My Awesome Project" required>
+                </div>
+                <div class="form-group">
+                    <label for="tech_stack">Tech Stack (comma separated)</label>
+                    <input id="tech_stack" name="tech_stack" class="input" placeholder="React, Node.js, MySQL">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" class="input textarea" placeholder="Describe your project..." required></textarea>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="github_url">GitHub URL</label>
+                    <input id="github_url" name="github_url" class="input" placeholder="https://github.com/...">
+                </div>
+                <div class="form-group">
+                    <label for="live_url">Live Demo URL</label>
+                    <input id="live_url" name="live_url" class="input" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="image_url">Image URL</label>
+                    <input id="image_url" name="image_url" class="input" placeholder="https://...">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary"><span>Add Project</span></button>
+        </form>
+    </div>
+
+    <div class="mt-8">
+        <h3 class="text-xl font-semibold text-white mb-4">Existing Projects</h3>
+        <div class="space-y-3">
+            {% for project in projects %}
+            <div class="card admin-project-card">
+                <div>
+                    <span class="text-white font-medium">{{ project.title }}</span>
+                    {% if project.tech_stack %}
+                    <p class="text-sm text-slate-400 mt-1">{{ project.tech_stack }}</p>
+                    {% endif %}
+                </div>
+                <form method="POST" action="{{ url_for('delete_project', project_id=project.id) }}" onsubmit="return confirm('Delete this project?')">
+                    <button type="submit" class="btn-ghost text-red-400 hover:text-red-300 hover:bg-red-500/10">Delete</button>
+                </form>
+            </div>
+            {% endfor %}
+            {% if not projects %}
+            <p class="text-slate-400 text-center py-8">No projects added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="mt-8">
+        <h3 class="text-xl font-semibold text-white mb-4">Recent Contact Messages</h3>
+        <div class="space-y-3">
+            {% for msg in messages %}
+            <div class="card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-white font-medium">{{ msg.name }}</p>
+                        <p class="text-sm text-slate-400">{{ msg.email }} &middot; {{ msg.created_at.strftime('%b %d, %Y') if msg.created_at else '' }}</p>
+                    </div>
+                </div>
+                <p class="text-slate-300 mt-2">{{ msg.message }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

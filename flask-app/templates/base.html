@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ data.name }} - Portfolio{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ data.summary }}{% endblock %}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="floating-orb floating-orb--1"></div>
+    <div class="floating-orb floating-orb--2"></div>
+    <div class="floating-orb floating-orb--3"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="{{ url_for('home') }}" class="navbar-logo">Madhu</a>
+            
+            <div class="navbar-links">
+                <a href="{{ url_for('home') }}" class="navbar-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('projects') }}" class="navbar-link {% if request.endpoint == 'projects' %}active{% endif %}">Projects</a>
+                <a href="{{ url_for('about') }}" class="navbar-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                <a href="{{ url_for('contact') }}" class="navbar-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+                <a href="{{ data.socials[0].url }}" target="_blank" rel="noopener noreferrer" class="navbar-link">GitHub</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="{{ url_for('home') }}" class="navbar-link">Home</a>
+        <a href="{{ url_for('projects') }}" class="navbar-link">Projects</a>
+        <a href="{{ url_for('about') }}" class="navbar-link">About</a>
+        <a href="{{ url_for('contact') }}" class="navbar-link">Contact</a>
+        <div class="mobile-menu-socials">
+            {% for social in data.socials[:2] %}
+            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="social-link">{{ social.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="{{ url_for('home') }}" class="navbar-logo">Madhu</a>
+                <p>Computer Science student passionate about building practical web applications and continuously improving through real-world projects.</p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Quick Links</h4>
+                <div class="footer-links">
+                    <a href="{{ url_for('home') }}" class="footer-link">Home</a>
+                    <a href="{{ url_for('projects') }}" class="footer-link">Projects</a>
+                    <a href="{{ url_for('about') }}" class="footer-link">About</a>
+                    <a href="{{ url_for('contact') }}" class="footer-link">Contact</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Connect</h4>
+                <div class="footer-links">
+                    {% for social in data.socials %}
+                    <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="footer-link">{{ social.label }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; {{ now.year if now else 2026 }} {{ data.name }}. All rights reserved.</p>
+            <p class="footer-copyright">Built with Flask, HTML, CSS & MySQL</p>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
